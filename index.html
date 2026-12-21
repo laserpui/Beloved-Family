@@ -19,9 +19,10 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 
   <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=20261221-home-cleanup">
+  <link rel="stylesheet" href="style.css?v=20261221-seasonal">
+  <link rel="stylesheet" href="seasonal.css?v=20261221-seasonal">
 </head>
-<body class="holiday-theme motion-dashboard">
+<body class="motion-dashboard" data-season="original">
   <a class="dashboard-skip" href="#main-content">ข้ามไปยังเนื้อหา</a>
 
   <!-- Background Decorations -->
@@ -71,12 +72,23 @@
     <!-- Main Content Area -->
     <main class="main-content" id="main-content" tabindex="-1">
       
+      <div class="season-settings" hidden>
+        <label for="season-theme"><i class="fa-solid fa-palette" aria-hidden="true"></i> ธีมหน้าจอ</label>
+        <select id="season-theme">
+          <option value="auto">อัตโนมัติ (เวลาไทย)</option>
+          <option value="christmas">คริสต์มาส</option>
+          <option value="new-year">ปีใหม่ 2027</option>
+          <option value="original">ธีมเดิม</option>
+        </select>
+        <label class="season-effects"><input id="season-effects" type="checkbox" checked> เอฟเฟกต์เทศกาล</label>
+      </div>
+
       <!-- Home Portal -->
       <section id="home" class="page-section active fade-in">
         <header class="section-header holiday-hero">
           <div class="holiday-copy">
             <p class="holiday-brand">Beloved Family</p>
-            <h1>Merry Christmas <span>&amp; Happy New Year <strong>2027</strong></span></h1>
+            <h1><span class="season-original">Beloved Family</span><span class="season-greeting">Merry Christmas <span>&amp; Happy New Year <strong>2027</strong></span></span></h1>
             <p class="holiday-wish">ขอให้ครอบครัวของเรามีความสุข สุขภาพแข็งแรง และมีเรื่องดี ๆ ให้จดจำตลอดปี</p>
             <div class="holiday-countdown" data-new-year-countdown>
               <p class="holiday-countdown-title">นับถอยหลังสู่ปี 2027 <small>เวลาไทย</small></p>
@@ -88,13 +100,14 @@
               </dl>
               <p class="holiday-countdown-status" role="status" hidden>สวัสดีปีใหม่ 2027!</p>
             </div>
-            <button type="button" class="holiday-motion" aria-pressed="false" hidden>พักเอฟเฟกต์</button>
           </div>
           <div class="holiday-ornaments" aria-hidden="true">
             <div class="holiday-evergreen">
               <span></span><span></span><span></span><span></span>
             </div>
+            <div class="holiday-tree"></div>
             <div class="holiday-lights"></div>
+            <div class="holiday-particles"></div>
             <span class="holiday-bauble holiday-bauble-red"></span>
             <span class="holiday-bauble holiday-bauble-gold"></span>
             <span class="holiday-bauble holiday-bauble-green"></span>
@@ -102,7 +115,7 @@
             <span class="holiday-firework holiday-firework-small"></span>
           </div>
         </header>
-        <h2 id="dashboard-tools-title">เครื่องมือครอบครัว</h2>
+        <h2 id="dashboard-tools-title" tabindex="-1">เครื่องมือครอบครัว</h2>
         <div class="portal-grid" id="dashboard-tool-grid" aria-labelledby="dashboard-tools-title">
           <div class="portal-card" role="button" tabindex="0" data-navigate="family-expenses" aria-label="เปิด Family Expenses">
             <img class="portal-icon" src="family_expenses_icon.png" alt="Family Expenses" style="object-fit: cover;">
@@ -535,6 +548,7 @@
         </div>
       </section>
 
+      <footer class="season-footer"><span>Beloved Family</span></footer>
     </main>
   </div>
 
@@ -549,6 +563,6 @@
   <script src="family-expenses.js?v=20261221-motion-dashboard"></script>
   <script src="kids-savings.js?v=20260802-hardening-v1"></script>
   <script src="mona-expenses.js?v=20260802-hardening-v1"></script>
-  <script src="holiday.js?v=20261221-luxury-2027"></script>
+  <script src="holiday.js?v=20261221-seasonal"></script>
 </body>
 </html>
