@@ -900,3 +900,280 @@ input[type="file"]::file-selector-button:hover {
     transform: none;
   }
 }
+
+/* Luxury festive details */
+.holiday-theme {
+  --holiday-gold: #ebd0a0;
+  --holiday-wine: #742d40;
+  --holiday-snow: #fffdf7;
+  --bg-color: #f4f4ed;
+  background-image: linear-gradient(145deg, #fbf7ed, #f3f3eb 53%, #e4eee8);
+}
+
+.holiday-theme .app-container,
+.holiday-theme .main-content {
+  position: relative;
+}
+
+.holiday-theme .main-content {
+  min-width: 0;
+}
+
+.holiday-theme .main-nav {
+  background: #fffcf7;
+  border-color: #b79b6940;
+}
+
+.holiday-theme .nav-item.active {
+  background: linear-gradient(110deg, #153e33, #24634e);
+  box-shadow: inset 0 0 0 1px #e3c58e55, 0 8px 16px #174f3e20;
+}
+
+.holiday-theme .btn-primary {
+  background: linear-gradient(120deg, #174638, #24664e);
+  box-shadow: inset 0 0 0 1px #e3c58e55;
+}
+
+.holiday-theme .portal-card {
+  background: linear-gradient(155deg, #fffdf8, #f8f7ef);
+  border-inline-color: #d7c6a658;
+  border-bottom-color: #d7c6a658;
+}
+
+.holiday-theme .portal-card:nth-child(3n + 2) {
+  border-top-color: var(--holiday-wine);
+}
+
+.holiday-hero {
+  padding-block: clamp(1.75rem, 3.6vw, 3.45rem);
+  border-color: #b59b6b82;
+  background:
+    radial-gradient(ellipse at 82% 9%, #376451, transparent 52%),
+    linear-gradient(118deg, #0b2721, #133a30 65%, #091f1c);
+  box-shadow: inset 0 0 0 4px #e8ca9319, 0 18px 36px #173d3020;
+}
+
+.holiday-hero h1 {
+  font-family: 'Outfit', 'Sarabun', sans-serif;
+  font-size: clamp(2rem, 4.5vw, 4.4rem);
+  font-weight: 600;
+  letter-spacing: -.025em;
+}
+
+.holiday-hero h1 strong,
+.holiday-hero .holiday-brand,
+.holiday-hero .holiday-countdown-title {
+  color: var(--holiday-gold);
+}
+
+.holiday-countdown {
+  margin-top: 1.2rem;
+}
+
+.holiday-countdown-title {
+  font-weight: 600;
+  font-size: .92rem;
+}
+
+.holiday-countdown-title small {
+  margin-inline-start: .4rem;
+  color: #f1e8d6;
+  font-size: .75rem;
+  font-weight: 400;
+}
+
+.holiday-countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(.25rem, 1vw, .65rem);
+  max-width: 20rem;
+  margin-top: .5rem;
+}
+
+.holiday-countdown-grid[hidden] {
+  display: none;
+}
+
+.holiday-countdown-grid > div {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  padding: .4rem .15rem .5rem;
+  border: 1px solid #ebd0a063;
+  border-radius: .7rem;
+  background: #fff8e80d;
+}
+
+.holiday-countdown-grid dd {
+  color: var(--holiday-snow);
+  font-size: clamp(1.35rem, 3vw, 2.1rem);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.holiday-countdown-grid dt,
+.holiday-hero .holiday-countdown-status {
+  color: var(--holiday-gold);
+}
+
+.holiday-countdown-grid dt {
+  font-size: .75rem;
+}
+
+.holiday-motion {
+  margin-top: .8rem;
+  padding: .3rem .7rem;
+  border: 1px solid #ebd0a063;
+  border-radius: 2rem;
+  background: transparent;
+  color: var(--holiday-snow);
+  font: inherit;
+  font-size: .76rem;
+  cursor: pointer;
+}
+
+.holiday-motion:hover,
+.holiday-motion[aria-pressed="true"] {
+  background: #fff8e823;
+}
+
+.holiday-motion:focus-visible {
+  outline: 2px solid var(--holiday-gold);
+  outline-offset: 3px;
+}
+
+.holiday-ornaments {
+  width: min(37%, 32rem);
+}
+
+.holiday-evergreen {
+  position: absolute;
+  z-index: 1;
+  top: -6%;
+  right: -9%;
+  width: 107%;
+  height: 37%;
+}
+
+.holiday-evergreen span {
+  position: absolute;
+  top: 8%;
+  right: -4%;
+  width: 78%;
+  height: 40%;
+  transform: rotate(var(--angle, 16deg));
+  transform-origin: right center;
+  background: repeating-linear-gradient(151deg, #8faf87 0 1px, #355c47 2px 5px, #153e34 7px 9px);
+  clip-path: polygon(0 50%, 28% 37%, 14% 23%, 49% 34%, 32% 7%, 65% 22%, 52% 0, 86% 15%, 100% 40%, 96% 73%, 66% 100%, 72% 78%, 38% 91%, 49% 67%, 15% 77%, 32% 57%);
+}
+
+.holiday-evergreen span:nth-child(2) { --angle: -10deg; top: 14%; right: 15%; }
+.holiday-evergreen span:nth-child(3) { --angle: -31deg; top: 19%; width: 63%; }
+.holiday-evergreen span:nth-child(4) { --angle: 30deg; top: 4%; right: 18%; width: 62%; }
+
+.holiday-lights {
+  position: absolute;
+  z-index: 2;
+  inset: 5% 2% auto 3%;
+  height: 28%;
+  background:
+    radial-gradient(circle at 17% 23%, #fff6d8 0 2px, #f5c77266 4px, transparent 10px),
+    radial-gradient(circle at 34% 13%, #fff6d8 0 2px, #f5c77266 4px, transparent 10px),
+    radial-gradient(circle at 51% 42%, #fff6d8 0 2px, #f5c77266 4px, transparent 10px),
+    radial-gradient(circle at 69% 33%, #fff6d8 0 2px, #f5c77266 4px, transparent 10px),
+    radial-gradient(circle at 87% 55%, #fff6d8 0 2px, #f5c77266 4px, transparent 10px);
+  animation: holiday-twinkle 4s ease-in-out infinite alternate;
+}
+
+.holiday-bauble-red {
+  background: radial-gradient(circle at 32% 26%, #d48d90, transparent 41%),
+    repeating-linear-gradient(140deg, transparent 0 9px, #ebd0a04a 10px 11px),
+    var(--holiday-wine);
+}
+
+.holiday-firework {
+  position: absolute;
+  z-index: -1;
+  top: 49%;
+  right: 25%;
+  width: 42%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 9deg, #ffe2a4 0deg 1.6deg, transparent 2.6deg 19deg);
+  mask-image: radial-gradient(circle, transparent 22%, #000 47%, transparent 71%);
+  opacity: 0;
+  animation: holiday-burst 14s ease-out infinite;
+}
+
+.holiday-firework-small {
+  top: 39%;
+  right: 69%;
+  width: 29%;
+  animation-delay: 6s;
+}
+
+.holiday-new-year .holiday-firework {
+  animation-duration: 7s;
+}
+
+.holiday-snow {
+  position: fixed;
+  inset: -160px 0 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 18px 24px, #fff 0 1.6px, #93afa54f 2.3px, transparent 3px),
+    radial-gradient(circle at 75px 63px, #fff 0 1px, #93afa540 1.7px, transparent 2.4px);
+  background-size: 139px 160px, 211px 160px;
+  animation: holiday-snowfall 19s linear infinite;
+}
+
+@keyframes holiday-twinkle {
+  from { opacity: .55; }
+  to { opacity: 1; }
+}
+
+@keyframes holiday-burst {
+  0%, 14% { opacity: 0; transform: scale(.24); }
+  19% { opacity: .58; }
+  34%, 100% { opacity: 0; transform: scale(1.42); }
+}
+
+@keyframes holiday-snowfall {
+  to { transform: translateY(160px); }
+}
+
+.holiday-motion-paused :is(.holiday-lights, .holiday-snow, .holiday-firework) {
+  animation: none;
+}
+
+@media (max-width: 768px) {
+  .holiday-theme .nav-item.active {
+    color: #174638;
+    background: #e8efe6;
+    box-shadow: inset 0 3px #174638;
+  }
+}
+
+@media (max-width: 560px) {
+  .holiday-copy {
+    padding-top: 3.3rem;
+  }
+
+  .holiday-ornaments {
+    width: 7.3rem;
+    height: 7rem;
+    right: 2%;
+  }
+
+  .holiday-bauble-red { top: 22%; }
+  .holiday-bauble-gold { top: 12%; }
+  .holiday-bauble-green { top: 41%; }
+  .holiday-firework { top: 44%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holiday-theme :is(.holiday-lights, .holiday-snow, .holiday-firework) {
+    animation: none;
+  }
+}

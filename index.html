@@ -19,13 +19,13 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 
   <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=20261221-holiday-2027">
+  <link rel="stylesheet" href="style.css?v=20261221-luxury-2027">
 </head>
 <body class="holiday-theme">
 
   <!-- Background Decorations -->
-  <div class="bg-shape bg-shape-1"></div>
-  <div class="bg-shape bg-shape-2"></div>
+  <div class="holiday-snow" aria-hidden="true"></div>
+
 
   <div class="app-container">
     
@@ -77,11 +77,28 @@
             <p class="holiday-brand">Beloved Family</p>
             <h1>Merry Christmas <span>&amp; Happy New Year <strong>2027</strong></span></h1>
             <p class="holiday-wish">ขอให้ครอบครัวของเรามีความสุข สุขภาพแข็งแรง และมีเรื่องดี ๆ ให้จดจำตลอดปี</p>
+            <div class="holiday-countdown" data-new-year-countdown>
+              <p class="holiday-countdown-title">นับถอยหลังสู่ปี 2027 <small>เวลาไทย</small></p>
+              <dl class="holiday-countdown-grid" role="timer" aria-label="เวลาที่เหลือก่อนถึงปี 2027 ตามเวลาไทย">
+                <div><dt>วัน</dt><dd data-time>--</dd></div>
+                <div><dt>ชั่วโมง</dt><dd data-time>--</dd></div>
+                <div><dt>นาที</dt><dd data-time>--</dd></div>
+                <div><dt>วินาที</dt><dd data-time>--</dd></div>
+              </dl>
+              <p class="holiday-countdown-status" role="status" hidden>สวัสดีปีใหม่ 2027!</p>
+            </div>
+            <button type="button" class="holiday-motion" aria-pressed="false" hidden>พักเอฟเฟกต์</button>
           </div>
           <div class="holiday-ornaments" aria-hidden="true">
+            <div class="holiday-evergreen">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <div class="holiday-lights"></div>
             <span class="holiday-bauble holiday-bauble-red"></span>
             <span class="holiday-bauble holiday-bauble-gold"></span>
             <span class="holiday-bauble holiday-bauble-green"></span>
+            <span class="holiday-firework"></span>
+            <span class="holiday-firework holiday-firework-small"></span>
           </div>
         </header>
 
@@ -522,5 +539,6 @@
   <script src="family-expenses.js?v=20260802-hardening-v1"></script>
   <script src="kids-savings.js?v=20260802-hardening-v1"></script>
   <script src="mona-expenses.js?v=20260802-hardening-v1"></script>
+  <script src="holiday.js?v=20261221-luxury-2027"></script>
 </body>
 </html>
