@@ -684,3 +684,219 @@ input[type="file"]::file-selector-button:hover {
   height: 720px;
   min-height: 360px;
 }
+
+/* Christmas and New Year 2027 */
+.holiday-theme {
+  --primary-color: #176047;
+  --secondary-color: #174f3e;
+  --bg-color: #f7f5ed;
+  --text-dark: #23382f;
+  --text-muted: #54655c;
+  --border-color: #e2e6da;
+  background-image: linear-gradient(140deg, #faf2e1, #f7f5ed 52%, #eaf2e9);
+}
+
+.holiday-theme .bg-shape {
+  display: none;
+}
+
+.holiday-theme .main-nav {
+  background: #fffcf5;
+}
+
+.holiday-theme .nav-logo {
+  color: #983741;
+}
+
+.holiday-theme .nav-item:hover {
+  background: #e8efe6;
+}
+
+.holiday-theme .nav-item.active {
+  box-shadow: 0 8px 16px #174f3e25;
+}
+
+.holiday-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(1.5rem, 5vw, 4.25rem);
+  border: 1px solid #355c4a;
+  border-radius: 26px;
+  background:
+    radial-gradient(circle at 83% 23%, #edc27d 0 1px, transparent 2px),
+    radial-gradient(circle at 63% 71%, #f4dfaa 0 2px, transparent 3px),
+    radial-gradient(circle at 90% 62%, #f4dfaa 0 1px, transparent 2px),
+    radial-gradient(circle at 72% 38%, #edc27d 0 1px, transparent 2px),
+    radial-gradient(ellipse at 83% 22%, #35634d, transparent 54%),
+    linear-gradient(120deg, #0c3026, #153d31 68%, #102b23);
+  box-shadow: 0 16px 36px #163d3025;
+}
+
+.holiday-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 66%;
+}
+
+.holiday-hero .holiday-brand {
+  color: #f4d695;
+  font-size: .82rem;
+  font-weight: 700;
+  letter-spacing: .17em;
+  text-transform: uppercase;
+}
+
+.holiday-hero h1 {
+  margin: .55rem 0 .8rem;
+  color: #fff8e8;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(2rem, 4.8vw, 4.65rem);
+  line-height: 1.06;
+  letter-spacing: -.035em;
+}
+
+.holiday-hero h1 span {
+  display: block;
+  margin-top: .2em;
+  font-size: .65em;
+}
+
+.holiday-hero h1 strong {
+  color: #f4d695;
+}
+
+.holiday-hero .holiday-wish {
+  max-width: 32rem;
+  color: #f5ead5;
+  text-wrap: pretty;
+}
+
+.holiday-ornaments {
+  position: absolute;
+  top: 0;
+  right: 3%;
+  width: 32%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.holiday-bauble {
+  position: absolute;
+  width: var(--size);
+  aspect-ratio: 1;
+  border: 1px solid #ffe3aa65;
+  border-radius: 50%;
+  box-shadow: inset -8px -10px 18px #160d1b4a, 0 14px 24px #051d175c;
+}
+
+.holiday-bauble::before {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: calc(50% - .5px);
+  width: 1px;
+  height: 34vh;
+  background: #d5aa6d;
+}
+
+.holiday-bauble::after {
+  content: '';
+  position: absolute;
+  bottom: 98%;
+  left: 40%;
+  width: 20%;
+  height: 9%;
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(90deg, #9b7442, #f3d59a, #a78149);
+}
+
+.holiday-bauble-red {
+  --size: 42%;
+  top: 33%;
+  left: 10%;
+  background: radial-gradient(circle at 32% 26%, #ec9b91, transparent 35%),
+    repeating-linear-gradient(140deg, transparent 0 9px, #f7cd972e 10px 11px),
+    #96323c;
+}
+
+.holiday-bauble-gold {
+  --size: 33%;
+  top: 18%;
+  right: 7%;
+  background: radial-gradient(circle at 30% 24%, #fff1be, #c28c44 58%, #8b5a30);
+}
+
+.holiday-bauble-green {
+  --size: 24%;
+  top: 61%;
+  right: 14%;
+  background: radial-gradient(circle at 29% 24%, #94af87, #3f7460 48%, #174033);
+}
+
+.holiday-theme .portal-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 246px), 1fr));
+}
+
+.holiday-theme .portal-card {
+  background: #fffdf8;
+  border-top: 3px solid #35745c;
+}
+
+.holiday-theme .portal-card:nth-child(3n + 2) {
+  border-top-color: #983741;
+}
+
+.holiday-theme .portal-card:nth-child(3n + 3) {
+  border-top-color: #be914b;
+}
+
+.holiday-theme .portal-card .bg-gradient-green {
+  background: linear-gradient(145deg, #347459, #124632);
+}
+
+.holiday-theme .portal-card .bg-gradient-blue {
+  background: linear-gradient(145deg, #a7454c, #742b39);
+}
+
+@media (max-width: 768px) {
+  .holiday-theme .nav-item.active {
+    background: #e8efe6;
+    box-shadow: inset 0 3px 0 var(--primary-color);
+  }
+}
+
+@media (max-width: 560px) {
+  .holiday-hero {
+    border-radius: 20px;
+  }
+
+  .holiday-copy {
+    max-width: none;
+    padding-top: 2.6rem;
+  }
+
+  .holiday-ornaments {
+    width: 5.75rem;
+  }
+
+  .holiday-bauble-red { top: 8%; }
+  .holiday-bauble-gold { top: 5%; }
+  .holiday-bauble-green { top: 19%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holiday-theme .page-section {
+    animation: none;
+  }
+
+  .holiday-theme .portal-card,
+  .holiday-theme .nav-item {
+    transition: none;
+  }
+
+  .holiday-theme .portal-card:hover,
+  .holiday-theme .nav-item:hover {
+    transform: none;
+  }
+}
