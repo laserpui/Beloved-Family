@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Beloved Family Hub</title>
   
   <!-- Fonts -->
@@ -19,9 +19,10 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 
   <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=20261221-luxury-2027">
+  <link rel="stylesheet" href="style.css?v=20261221-motion-dashboard">
 </head>
-<body class="holiday-theme">
+<body class="holiday-theme motion-dashboard">
+  <a class="dashboard-skip" href="#main-content">ข้ามไปยังเนื้อหา</a>
 
   <!-- Background Decorations -->
   <div class="holiday-snow" aria-hidden="true"></div>
@@ -30,48 +31,49 @@
   <div class="app-container">
     
     <!-- Sidebar / Bottom Nav -->
-    <nav class="main-nav">
+    <nav class="main-nav" aria-label="เมนูหลัก">
       <div class="nav-brand">
         <i class="fa-solid fa-heart nav-logo"></i>
         <span>Beloved Family</span>
       </div>
       <div class="nav-menu">
-        <a href="#" class="nav-item active" data-target="home">
+        <a href="#" class="nav-item active" data-target="home" aria-current="page">
           <i class="fa-solid fa-house"></i>
-          <span>Home</span>
+          <span class="nav-label">Home</span><span class="nav-label-small">หน้าแรก</span>
         </a>
         <a href="#" class="nav-item" data-target="family-expenses">
           <i class="fa-solid fa-file-invoice-dollar"></i>
-          <span>Family Expenses</span>
+          <span class="nav-label">Family Expenses</span><span class="nav-label-small">รายจ่าย</span>
         </a>
         <a href="#" class="nav-item" data-target="kids-savings">
           <i class="fa-solid fa-piggy-bank"></i>
-          <span>Kids Savings</span>
+          <span class="nav-label">Kids Savings</span><span class="nav-label-small">เงินออม</span>
         </a>
         <a href="#" class="nav-item" data-target="mona-expenses">
           <i class="fa-solid fa-person-running"></i>
-          <span>Mona Gym</span>
+          <span class="nav-label">Mona Gym</span><span class="nav-label-small">ยิม</span>
         </a>
         <a href="#" class="nav-item" data-target="family-menu">
           <i class="fa-solid fa-utensils"></i>
-          <span>Family Menu</span>
+          <span class="nav-label">Family Menu</span><span class="nav-label-small">เมนู</span>
         </a>
         <a href="#" class="nav-item" data-target="family-bank">
           <i class="fa-solid fa-building-columns"></i>
-          <span>Family Bank</span>
+          <span class="nav-label">Family Bank</span><span class="nav-label-small">บัญชี</span>
         </a>
         <a href="#" class="nav-item" data-target="letter">
           <i class="fa-solid fa-envelope"></i>
-          <span>Letter</span>
+          <span class="nav-label">Letter</span><span class="nav-label-small">จดหมาย</span>
         </a>
       </div>
     </nav>
 
     <!-- Main Content Area -->
-    <main class="main-content">
+    <main class="main-content" id="main-content" tabindex="-1">
       
       <!-- Home Portal -->
       <section id="home" class="page-section active fade-in">
+        <div class="dashboard-top">
         <header class="section-header holiday-hero">
           <div class="holiday-copy">
             <p class="holiday-brand">Beloved Family</p>
@@ -101,15 +103,46 @@
             <span class="holiday-firework holiday-firework-small"></span>
           </div>
         </header>
+        <aside class="dashboard-shortcuts" aria-labelledby="dashboard-shortcuts-title">
+          <div class="dashboard-shortcuts-head">
+            <span class="dashboard-shortcuts-icon" aria-hidden="true"><i class="fa-solid fa-bolt"></i></span>
+            <h2 id="dashboard-shortcuts-title">ทางลัด</h2>
+          </div>
+          <button class="dashboard-shortcut" type="button" data-navigate="family-expenses" data-open-tab="fe-form">
+            <span class="shortcut-icon" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
+            <span><strong>บันทึกรายจ่าย</strong><small>เพิ่มค่าใช้จ่ายครอบครัว</small></span>
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </button>
+          <button class="dashboard-shortcut" type="button" data-navigate="family-expenses" data-open-tab="fe-dashboard">
+            <span class="shortcut-icon" aria-hidden="true"><i class="fa-solid fa-chart-column"></i></span>
+            <span><strong>ดูสรุปค่าใช้จ่าย</strong><small>ยอดรวม หมวดหมู่ และประวัติ</small></span>
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </button>
+          <button class="dashboard-shortcut" type="button" data-navigate="kids-savings">
+            <span class="shortcut-icon" aria-hidden="true"><i class="fa-solid fa-piggy-bank"></i></span>
+            <span><strong>เปิดเงินออมลูก</strong><small>บัญชีของนโมและโมนา</small></span>
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </button>
+        </aside>
+        </div>
 
-        <div class="portal-grid">
-          <div class="portal-card" role="button" tabindex="0" data-navigate="family-expenses" aria-label="เปิด Family Expenses">
+        <div class="dashboard-tools">
+          <h2 id="dashboard-tools-title">เครื่องมือครอบครัว</h2>
+          <div class="dashboard-filters" role="group" aria-label="กรองเครื่องมือ" hidden>
+            <button type="button" data-tool-filter="all" aria-pressed="true" aria-controls="dashboard-tool-grid">ทั้งหมด</button>
+            <button type="button" data-tool-filter="finance" aria-pressed="false" aria-controls="dashboard-tool-grid">การเงิน</button>
+            <button type="button" data-tool-filter="home" aria-pressed="false" aria-controls="dashboard-tool-grid">ชีวิตประจำวัน</button>
+          </div>
+        </div>
+        <p class="dashboard-sr-only" role="status" id="dashboard-filter-status"></p>
+        <div class="portal-grid" id="dashboard-tool-grid" aria-labelledby="dashboard-tools-title">
+          <div class="portal-card" role="button" tabindex="0" data-navigate="family-expenses" data-tool-group="finance" aria-label="เปิด Family Expenses">
             <img class="portal-icon" src="family_expenses_icon.png" alt="Family Expenses" style="object-fit: cover;">
             <h3>Family Expenses</h3>
             <p>บันทึกและสรุปค่าใช้จ่ายส่วนกลางของครอบครัว</p>
           </div>
           
-          <div class="portal-card" role="button" tabindex="0" data-navigate="kids-savings" aria-label="เปิด Kids Savings">
+          <div class="portal-card" role="button" tabindex="0" data-navigate="kids-savings" data-tool-group="finance" aria-label="เปิด Kids Savings">
             <img class="portal-icon" src="kids_savings_icon.png" alt="Kids Savings" style="object-fit: cover;">
             <h3>Kids Savings</h3>
             <p>บันทึกและติดตามเงินออมของนโมและโมนา</p>
@@ -119,26 +152,26 @@
             </div>
           </div>
 
-          <div class="portal-card" role="button" tabindex="0" data-navigate="mona-expenses" aria-label="เปิด Mona Gym Expenses">
+          <div class="portal-card" role="button" tabindex="0" data-navigate="mona-expenses" data-tool-group="finance" aria-label="เปิด Mona Gym Expenses">
             <img class="portal-icon" src="mona_gym_icon.png" alt="Mona Gym" style="object-fit: cover;">
             <h3>Mona Gym Expenses</h3>
             <p>บันทึกค่าใช้จ่ายเกี่ยวกับการเรียนยิมนาสติกของโมนา</p>
             <img src="Mona.png" alt="Mona" class="avatar-sm mt-2">
           </div>
           
-          <div class="portal-card" role="button" tabindex="0" data-navigate="family-menu" aria-label="เปิด Family Menu">
+          <div class="portal-card" role="button" tabindex="0" data-navigate="family-menu" data-tool-group="home" aria-label="เปิด Family Menu">
             <img class="portal-icon" src="family_menu_icon.png" alt="Family Menu" style="object-fit: cover;">
             <h3>Family Menu</h3>
             <p>คลังสูตรอาหารประจำบ้านและเครื่องมือคำนวณวัตถุดิบ</p>
           </div>
 
-          <div class="portal-card" role="button" tabindex="0" data-navigate="family-bank" aria-label="เปิด Family Bank Manager">
+          <div class="portal-card" role="button" tabindex="0" data-navigate="family-bank" data-tool-group="finance" aria-label="เปิด Family Bank Manager">
             <span class="portal-icon bg-gradient-green" aria-hidden="true"><i class="fa-solid fa-building-columns"></i></span>
             <h3>Family Bank Manager</h3>
             <p>จัดการบัญชีธนาคารของครอบครัว ค้นหาและคัดลอกเลขบัญชี</p>
           </div>
 
-          <div class="portal-card" role="button" tabindex="0" data-navigate="letter" aria-label="เปิด Letter">
+          <div class="portal-card" role="button" tabindex="0" data-navigate="letter" data-tool-group="home" aria-label="เปิด Letter">
             <span class="portal-icon bg-gradient-blue" aria-hidden="true"><i class="fa-solid fa-envelope"></i></span>
             <h3>Letter</h3>
             <p>จัดการที่อยู่ผู้รับและสร้างภาพจ่าหน้าซองจดหมาย</p>
@@ -154,10 +187,10 @@
           <div class="section-header-actions">
             <a id="familyExpensesSheetLink" class="btn btn-sheet" href="#" data-sheet-url="https://docs.google.com/spreadsheets/d/15uCkK5vXVg-6zh3nq3gpIOQXI7H-p75kcEDwwdNPRHk/edit?gid=2076362911#gid=2076362911" rel="noopener noreferrer" aria-label="Open Family Expenses Google Sheet">
               <i class="fa-solid fa-table me-2"></i>
-              Open Google Sheet
+              เปิด Google Sheet
             </a>
             <button type="button" id="feHeaderRefresh" class="btn btn-refresh">
-              <i class="fa-solid fa-rotate-right me-2"></i> Refresh
+              <i class="fa-solid fa-rotate-right me-2"></i> อัปเดตข้อมูล
             </button>
           </div>
         </header>
@@ -170,7 +203,7 @@
           
           <div class="tab-content active" id="fe-form">
             <div class="glass-panel">
-              <form id="feForm">
+              <form id="feForm" class="dashboard-form">
                 <div class="form-group">
                   <label for="feDate">วันที่ใช้จ่าย</label>
                   <input type="date" id="feDate" class="input-control" required>
@@ -187,8 +220,8 @@
                     <option value="อื่นๆ">อื่นๆ</option>
                   </select>
                 </div>
-                <div class="form-group">
-                  <label for="feDetail">ระบุ (รายละเอียด)</label>
+                <div class="form-group dashboard-field-wide">
+                  <label for="feDetail">รายละเอียดค่าใช้จ่าย</label>
                   <input type="text" id="feDetail" class="input-control" placeholder="เช่น ค่าอาหารเย็น, ซื้อของเข้าบ้าน" required>
                 </div>
                 <div class="form-group">
@@ -198,11 +231,11 @@
                     <input type="number" id="feAmount" class="input-control pl-prefix" placeholder="0.00" min="0.01" step="0.01" inputmode="decimal" required>
                   </div>
                 </div>
-                <div class="form-group">
+                <div class="form-group dashboard-field-wide">
                   <label for="feRemark">หมายเหตุ</label>
                   <textarea id="feRemark" class="input-control" rows="2" placeholder="ใส่หมายเหตุเพิ่มเติม (ถ้ามี)"></textarea>
                 </div>
-                <div class="form-group">
+                <div class="form-group dashboard-field-wide">
                   <label for="feFile">รูปใบเสร็จ (ถ้ามี - ขนาดไม่เกิน 2MB)</label>
                   <input type="file" id="feFile" class="input-control" accept="image/*">
                 </div>
@@ -213,14 +246,14 @@
           
           <div class="tab-content" id="fe-dashboard">
             <div class="glass-panel text-center" id="feDashboardContent" style="display:none;">
-                            <div class="dashboard-title-row">
+              <div class="dashboard-title-row">
                 <div>
                   <h3>สรุปค่าใช้จ่าย <span id="feMonthName" class="text-primary">ข้อมูลทั้งหมดใน Sheet</span></h3>
                   <div id="feLastUpdated" class="text-sm">รออัปเดตข้อมูล</div>
                 </div>
-                <button type="button" id="feRefreshDashboard" class="btn btn-refresh" aria-label="Refresh Family Expenses dashboard">
+                <button type="button" id="feRefreshDashboard" class="btn btn-refresh" aria-label="อัปเดตแดชบอร์ด Family Expenses">
                   <i class="fa-solid fa-rotate-right me-2"></i>
-                  Refresh
+                  อัปเดตข้อมูล
                 </button>
               </div>
               <div class="summary-box">
@@ -231,7 +264,16 @@
                 <canvas id="feChart"></canvas>
               </div>
               <div id="feCategoryList" class="mt-4 text-left"></div>
-              <h4 class="mt-4 text-left">ประวัติค่าใช้จ่ายทั้งหมด</h4>
+                            <div class="dashboard-history-heading">
+                <h4>ประวัติค่าใช้จ่าย</h4>
+                <div class="dashboard-history-filter">
+                  <label for="feHistoryCategory">แสดงตามประเภท</label>
+                  <select id="feHistoryCategory" class="input-control" aria-controls="feTransactionList">
+                    <option value="">ทุกประเภท</option>
+                  </select>
+                </div>
+              </div>
+              <p id="feHistoryCount" class="text-sm text-left text-muted" role="status"></p>
               <div id="feTransactionList" class="mt-2 text-left"></div>
             </div>
             <div id="feDashboardLoading" class="loader-container">
@@ -250,10 +292,10 @@
           <div class="section-header-actions">
             <a id="kidsSavingsSheetLink" class="btn btn-sheet" href="#" data-sheet-url="https://docs.google.com/spreadsheets/d/1W9ghP_m2dNKpWdbrh2MW4mHBQQaVSo3AEZNJoJHdDrk/edit" rel="noopener noreferrer" aria-label="Open Kids Savings Google Sheet">
               <i class="fa-solid fa-table me-2"></i>
-              Open Google Sheet
+              เปิด Google Sheet
             </a>
             <button type="button" id="ksRefresh" class="btn btn-refresh">
-              <i class="fa-solid fa-rotate-right me-2"></i> Refresh
+              <i class="fa-solid fa-rotate-right me-2"></i> อัปเดตข้อมูล
             </button>
           </div>
           <div id="ksLastUpdated" class="text-sm mt-2" role="status" aria-live="polite">กำลังโหลดข้อมูลเงินออม...</div>
@@ -305,7 +347,7 @@
                 
                 <!-- Transaction Form -->
                 <div class="tab-content active" id="ks-transaction">
-                  <form id="ksTransactionForm">
+                  <form id="ksTransactionForm" class="dashboard-form">
                     <div class="form-group">
                       <label for="ksDate">วันที่ทำรายการ</label>
                       <input type="date" id="ksDate" class="input-control" required>
@@ -328,7 +370,7 @@
                         <input type="number" id="ksAmount" class="input-control pl-prefix" placeholder="0.00" min="0.01" step="0.01" inputmode="decimal" required>
                       </div>
                     </div>
-                    <div class="form-group">
+                    <div class="form-group dashboard-field-wide">
                       <label for="ksDetail">รายละเอียด/หมายเหตุ</label>
                       <input type="text" id="ksDetail" class="input-control" placeholder="เช่น ค่าขนม, ซื้อของเล่น" required>
                     </div>
@@ -378,10 +420,10 @@
                   <div class="section-header-actions">
             <a id="monaExpensesSheetLink" class="btn btn-sheet" href="#" data-sheet-url="https://docs.google.com/spreadsheets/d/1C0iz8BGgULtNaFPOh6sXlVwk_rfsAFfq6Qm_Qq4tJEo/edit" rel="noopener noreferrer" aria-label="Open Mona Gym Expenses Google Sheet">
               <i class="fa-solid fa-table me-2"></i>
-              Open Google Sheet
+              เปิด Google Sheet
             </a>
             <button type="button" id="meRefresh" class="btn btn-refresh">
-              <i class="fa-solid fa-rotate-right me-2"></i> Refresh
+              <i class="fa-solid fa-rotate-right me-2"></i> อัปเดตข้อมูล
             </button>
           </div>
         </header>
@@ -394,7 +436,7 @@
           
           <div class="tab-content active" id="me-form">
             <div class="glass-panel">
-              <form id="meForm">
+              <form id="meForm" class="dashboard-form">
                 <div class="form-group">
                   <label for="meDate">วันที่ใช้จ่าย</label>
                   <input type="date" id="meDate" class="input-control" required>
@@ -411,7 +453,7 @@
                     <option value="อื่นๆ">อื่นๆ</option>
                   </select>
                 </div>
-                <div class="form-group" id="meCustomTypeGroup" style="display: none;">
+                <div class="form-group dashboard-field-wide" id="meCustomTypeGroup" style="display: none;">
                   <label for="meCustomType">ระบุประเภทค่าใช้จ่ายอื่นๆ</label>
                   <input type="text" id="meCustomType" class="input-control" placeholder="ระบุประเภทค่าใช้จ่าย">
                 </div>
@@ -422,11 +464,11 @@
                     <input type="number" id="meAmount" class="input-control pl-prefix" placeholder="0.00" min="0.01" step="0.01" inputmode="decimal" required>
                   </div>
                 </div>
-                <div class="form-group">
+                <div class="form-group dashboard-field-wide">
                   <label for="meRemark">หมายเหตุ</label>
                   <textarea id="meRemark" class="input-control" rows="2" placeholder="รายละเอียดเพิ่มเติม (ถ้ามี)"></textarea>
                 </div>
-                <div class="form-group">
+                <div class="form-group dashboard-field-wide">
                   <label for="meFile">รูปใบเสร็จ (ถ้ามี)</label>
                   <input type="file" id="meFile" class="input-control" accept="image/*,application/pdf">
                 </div>
@@ -535,10 +577,11 @@
   </div>
 
   <script src="core-utils.js?v=20260802-hardening-v1"></script>
-  <script src="app.js?v=20261123-bank-height-fix"></script>
-  <script src="family-expenses.js?v=20260802-hardening-v1"></script>
+  <script src="app.js?v=20261221-motion-dashboard"></script>
+  <script src="family-expenses.js?v=20261221-motion-dashboard"></script>
   <script src="kids-savings.js?v=20260802-hardening-v1"></script>
   <script src="mona-expenses.js?v=20260802-hardening-v1"></script>
   <script src="holiday.js?v=20261221-luxury-2027"></script>
+  <script src="dashboard.js?v=20261221-motion-dashboard"></script>
 </body>
 </html>

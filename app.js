@@ -66,9 +66,12 @@ embeddedFrames.forEach(frame => {
 });
 
 async function activatePage(targetId) {
+  const targetPage = document.getElementById(targetId);
+  if (!targetPage?.classList.contains('page-section')) return false;
   const unlockKey = protectedPages[targetId];
   if (unlockKey && !(await requestAdminAccess(unlockKey, 'ยืนยันก่อนเข้าใช้งาน'))) return false;
 
+  const changedPage = !targetPage.classList.contains('active');
   document.querySelectorAll('.nav-item').forEach(nav => {
     const isActive = nav.dataset.target === targetId;
     nav.classList.toggle('active', isActive);
@@ -89,6 +92,13 @@ async function activatePage(targetId) {
     requestEmbeddedHeight(frame);
   });
 
+  if (changedPage) {
+    window.scrollTo(0, 0);
+    const heading = targetPage.querySelector('h1, h2');
+    heading?.setAttribute('tabindex', '-1');
+    heading?.focus({ preventScroll: true });
+  }
+
   if (targetId !== 'family-expenses' && typeof stopFamilyExpensesAutoRefresh === 'function') {
     stopFamilyExpensesAutoRefresh();
   }
@@ -103,8 +113,14 @@ document.querySelectorAll('.nav-item').forEach(item => {
 });
 
 document.querySelectorAll('[data-navigate]').forEach(card => {
-  const openTarget = () => activatePage(card.dataset.navigate);
+  const openTarget = async () => {
+    if (!(await activatePage(card.dataset.navigate)) || !card.dataset.openTab) return;
+    const page = document.getElementById(card.dataset.navigate);
+    const tab = page.querySelector(`[data-tab="${card.dataset.openTab}"]`);
+    tab?.click();
+  };
   card.addEventListener('click', openTarget);
+  if (card.matches('button, a[href]')) return;
   card.addEventListener('keydown', event => {
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();

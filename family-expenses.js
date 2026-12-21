@@ -180,10 +180,42 @@ function buildFamilyExpensesSummary(transactions, source = 'sheet-live') {
   return { totalAmount, categories, transactions, source };
 }
 
+const feHistoryCategory = document.getElementById('feHistoryCategory');
+
+function renderFamilyExpensesHistory() {
+  const transactions = feCurrentDashboardData?.transactions || [];
+  const category = feHistoryCategory.value;
+  const filtered = category
+    ? transactions.filter(transaction => (transaction.category || 'ไม่ระบุประเภท') === category)
+    : transactions;
+
+  document.getElementById('feHistoryCount').textContent =
+    `แสดง ${filtered.length.toLocaleString('th-TH')} จาก ${transactions.length.toLocaleString('th-TH')} รายการ`;
+  const transactionHtml = filtered.map(transaction => {
+    const remark = transaction.remark ? ` | ${feEscapeHtml(transaction.remark)}` : '';
+    const amount = feParseAmount(transaction.amount);
+
+    return `
+      <div class="list-item">
+        <div>
+          <div class="list-item-title">${feEscapeHtml(transaction.detail || 'ไม่ระบุรายละเอียด')}</div>
+          <div class="list-item-subtitle mt-1">
+            <span class="list-item-tag">${feEscapeHtml(transaction.category || '')}</span>
+            ${feEscapeHtml(transaction.date || '')}${remark}
+          </div>
+        </div>
+        <div class="list-item-amount text-danger">-฿${amount.toLocaleString('th-TH', { minimumFractionDigits: 2 })}</div>
+      </div>
+    `;
+  }).join('');
+
+  document.getElementById('feTransactionList').innerHTML = transactionHtml
+    || '<div class="text-center text-muted p-4">ไม่มีรายการค่าใช้จ่ายใน Sheet</div>';
+}
+
 function renderFamilyExpensesDashboardData(rawData) {
   feCurrentDashboardData = rawData;
   const data = rawData;
-  const transactions = data.transactions || [];
   const categories = data.categories || {};
   const labels = Object.keys(categories);
   const values = Object.values(categories);
@@ -215,28 +247,13 @@ function renderFamilyExpensesDashboardData(rawData) {
     `;
   }).join('') || '<div class="text-center text-muted p-4">ไม่มีข้อมูลแยกตามประเภท</div>';
 
-  const transactionHtml = transactions.map(transaction => {
-    const remark = transaction.remark ? ` | ${feEscapeHtml(transaction.remark)}` : '';
-    const amount = feParseAmount(transaction.amount);
+    const previousCategory = feHistoryCategory.value;
+  const categoryOptions = labels.map(label => new Option(label, label));
+  feHistoryCategory.replaceChildren(new Option('ทุกประเภท', ''), ...categoryOptions);
+  feHistoryCategory.value = labels.includes(previousCategory) ? previousCategory : '';
+  renderFamilyExpensesHistory();
 
-    return `
-      <div class="list-item">
-        <div>
-          <div class="list-item-title">${feEscapeHtml(transaction.detail || 'ไม่ระบุรายละเอียด')}</div>
-          <div class="list-item-subtitle mt-1">
-            <span class="list-item-tag">${feEscapeHtml(transaction.category || '')}</span>
-            ${feEscapeHtml(transaction.date || '')}${remark}
-          </div>
-        </div>
-        <div class="list-item-amount text-danger">-฿${amount.toLocaleString('th-TH', { minimumFractionDigits: 2 })}</div>
-      </div>
-    `;
-  }).join('');
-
-  document.getElementById('feTransactionList').innerHTML = transactionHtml
-    || '<div class="text-center text-muted p-4">ไม่มีรายการค่าใช้จ่ายใน Sheet</div>';
-
-  const canvas = document.getElementById('feChart');
+const canvas = document.getElementById('feChart');
   if (feChartInstance) feChartInstance.destroy();
 
   feChartInstance = new Chart(canvas.getContext('2d'), {
@@ -245,7 +262,17 @@ function renderFamilyExpensesDashboardData(rawData) {
     options: {
       responsive: true,
       maintainAspectRatio: false,
-      plugins: { legend: { position: 'right', labels: { font: { family: 'Sarabun' }, usePointStyle: true } } },
+      animation: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? false : { duration: 450 },
+      onHover: (event, elements) => {
+        if (event.native?.target) event.native.target.style.cursor = elements.length ? 'pointer' : '';
+      },
+      onClick: (_, elements) => {
+        if (!elements.length) return;
+        const selected = labels[elements[0].index];
+        feHistoryCategory.value = feHistoryCategory.value === selected ? '' : selected;
+        renderFamilyExpensesHistory();
+      },
+      plugins: { legend: { position: 'bottom', labels: { font: { family: 'Sarabun' }, usePointStyle: true } } },
       cutout: '65%'
     }
   });
@@ -303,6 +330,8 @@ function stopFamilyExpensesAutoRefresh() {
   clearInterval(feDashboardAutoRefreshTimer);
   feDashboardAutoRefreshTimer = null;
 }
+
+feHistoryCategory.addEventListener('change', renderFamilyExpensesHistory);
 
 document.getElementById('feRefreshDashboard')?.addEventListener('click', () => loadFamilyExpensesDashboard(true));
 
