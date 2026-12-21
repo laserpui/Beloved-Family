@@ -139,6 +139,23 @@ textarea { resize: vertical; }
 .actions button { flex: 1; min-width: 0; padding: 10px 8px; font-size: 14px; line-height: 1.6; border-radius: 12px; }
 .actions button:first-child { background: rgba(223,245,235,.76); color: #17665f; border-color: rgba(97,158,141,.18); }
 .actions .icon { width: 17px; height: 17px; }
+.actions { position: relative; }
+.copy-status {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: calc(100% + 4px);
+  transform: translateX(-50%);
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: #184243;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.copy-status:empty { opacity: 0; padding: 0; }
 .card-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px; }
 .card-foot > span { min-width: 0; overflow-wrap: anywhere; }
 .text-btn { border: 0; min-height: 40px; padding: 6px 10px; background: transparent; color: var(--muted); font-size: 14px; border-radius: 12px; flex-shrink: 0; }
@@ -458,7 +475,61 @@ function commit(next,restore=false){
   catch(error){toast('บันทึกบนอุปกรณ์ไม่สำเร็จ ข้อมูลเดิมยังอยู่');return false;}
 }
 function copyText(a){return `ธนาคาร${bankOf(a)[1]}\nชื่อบัญชี: ${a.owner}\nเลขบัญชี: ${a.number}${state.settings.includeBranch&&a.branch?'\nสาขา: '+a.branch:''}`;}
-async function copy(value){try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value);}else{const field=document.createElement('textarea');field.value=value;field.style.position='fixed';field.style.opacity='0';document.body.append(field);field.select();let ok;try{ok=document.execCommand('copy');}finally{field.remove();}if(!ok)throw Error('copy');}toast('คัดลอกแล้ว');}catch(e){$('manualCopy').value=value;$('copyDialog').showModal();$('manualCopy').focus();$('manualCopy').select();}}
+let copyStatus;
+let copyStatusTimer;
+
+function showCopyStatus(button) {
+  const status = button.closest('.actions').querySelector('.copy-status');
+  window.clearTimeout(copyStatusTimer);
+  if (copyStatus && copyStatus !== status) copyStatus.textContent = '';
+  copyStatus = status;
+  status.textContent = 'คัดลอกแล้ว';
+  copyStatusTimer = window.setTimeout(() => { status.textContent = ''; }, 2500);
+}
+
+function copyWithSelection(value, button) {
+  const field = document.createElement('textarea');
+  field.value = value;
+  field.readOnly = true;
+  field.style.cssText = 'position:fixed;top:0;left:0;opacity:0;pointer-events:none';
+  document.body.append(field);
+  try {
+    field.focus({ preventScroll: true });
+    field.select();
+    field.setSelectionRange(0, field.value.length);
+    return document.execCommand('copy');
+  } catch {
+    return false;
+  } finally {
+    field.remove();
+    button.focus({ preventScroll: true });
+  }
+}
+
+async function copy(value, button) {
+  if (navigator.clipboard && window.isSecureContext) {
+    try {
+      await navigator.clipboard.writeText(value);
+      showCopyStatus(button);
+      return;
+    } catch {
+      // Embedded browsers can deny the clipboard API but allow selection-based copy.
+    }
+  }
+
+  if (copyWithSelection(value, button)) {
+    showCopyStatus(button);
+    return;
+  }
+
+  const field = $('manualCopy');
+  const dialog = $('copyDialog');
+  field.value = value;
+  if (!dialog.open) dialog.showModal();
+  field.focus();
+  field.select();
+  field.scrollIntoView({ block: 'nearest' });
+}
 function options(select,values,placeholder){const current=select.value;select.innerHTML=`<option value="">${placeholder}</option>`+values.map(([value,label])=>`<option value="${esc(value)}">${esc(label)}</option>`).join('');select.value=values.some(v=>v[0]===current)?current:'';}
 function render(){options($('bankFilter'),BANKS.filter(b=>state.accounts.some(a=>a.bank===b[0])).map(b=>[b[0],b[1]]),'ทุกธนาคาร');options($('categoryFilter'),[...ACCOUNT_CATEGORIES,...LEGACY_CATEGORIES.filter(c=>state.accounts.some(a=>a.category===c))].map(c=>[c,LEGACY_CATEGORIES.includes(c)?'หมวดหมู่เดิม: '+c:c]),'ทุกหมวดหมู่');$('ownerSuggestions').innerHTML=[...new Set(state.accounts.map(a=>a.owner))].map(o=>`<option value="${esc(o)}"></option>`).join('');$('listView').hidden=false;$('addBtn').hidden=false;$('pageTitle').textContent={accounts:'Family Bank Manager',admin:'จัดการบัญชี · Admin'}[view];$('listTitle').textContent=isAdminPage()?'จัดการรายการบัญชี':'รายการบัญชี';$('adminExit').hidden=!isAdminPage();$('adminEntry').hidden=isAdminPage();document.querySelectorAll('[data-view]').forEach(b=>{b.classList.toggle('active',b.dataset.view===view);if(b.dataset.view===view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});$('maskSetting').checked=state.settings.mask;$('branchSetting').checked=state.settings.includeBranch;$('copyPreview').textContent=copyText({bank:'kbank',owner:'ชื่อเจ้าของบัญชี',number:'0000000000',branch:'ชื่อสาขา'});renderCards();}
 function renderCards(){const q=$('search').value.trim().toLocaleLowerCase('th');const compact=digits(q);let rows=state.accounts.filter(a=>{const mode=$('statusFilter').value;return (!$('bankFilter').value||a.bank===$('bankFilter').value)&&(!$('categoryFilter').value||a.category===$('categoryFilter').value)&&(mode==='all'||(mode==='favorite'?a.favorite&&a.status==='active':a.status===mode))&&(!q||[a.nickname,a.owner,bankOf(a)[1],a.note,a.category].some(s=>s.toLocaleLowerCase('th').includes(q))||(compact&&a.number.includes(compact)));});rows.sort((a,b)=>Number(b.favorite)-Number(a.favorite)||a.nickname.localeCompare(b.nickname,'th'));const paginationKey=JSON.stringify([view,q,$('bankFilter').value,$('categoryFilter').value,$('statusFilter').value]);
@@ -471,7 +542,7 @@ $('pagination').hidden=rows.length<=PAGE_SIZE;
 $('previousPage').disabled=currentPage===1;
 $('nextPage').disabled=currentPage===pageCount;
 $('pageInfo').textContent=`หน้า ${currentPage} จาก ${pageCount}`;
-$('cards').innerHTML=rows.length?pageRows.map(a=>{const b=bankOf(a);return `<article class="card" style="--bank:${b[4]}"><div class="card-top"><div class="bank-logo">${b[2]}</div><div class="bank-label"><strong>${esc(a.nickname)}</strong><small>ธนาคาร${esc(b[1])}</small></div><button class="star ${a.favorite?'selected':''}" data-action="favorite" data-id="${esc(a.id)}" aria-label="${a.favorite?'ยกเลิก':'เพิ่ม'}บัญชีโปรด ${esc(a.nickname)}" aria-pressed="${a.favorite}">${icon('star')}</button></div><div class="account-number">${esc(state.settings.mask?'••• ••• '+a.number.slice(-4):a.number)}</div><div class="owner">${esc(a.owner)}</div><div class="tags"><span class="tag">${esc(a.category)}</span><span class="tag">${esc(a.type)}</span>${a.status==='inactive'?'<span class="tag off">ปิดใช้งาน</span>':''}</div>${a.note?`<div class="note">${esc(a.note)}</div>`:''}<div class="actions"><button data-action="number" data-id="${esc(a.id)}">${icon('copy')}เลขบัญชี</button><button data-action="all" data-id="${esc(a.id)}">คัดลอกทั้งหมด</button></div><div class="card-foot"><span class="muted" style="font-size:12px">${esc(a.branch||'ไม่ได้ระบุสาขา')}</span>${isAdminPage()?`<div class="record-actions"><button class="text-btn" data-action="edit" data-id="${esc(a.id)}">แก้ไข</button><button class="text-btn danger" data-action="delete" data-id="${esc(a.id)}" aria-label="ลบบัญชี ${esc(a.nickname)}">${icon('trash')}ลบ</button></div>`:''}</div></article>`;}).join(''):`<div class="empty"><div class="empty-icon">${icon(state.accounts.length?'search':'wallet')}</div><h2>${state.accounts.length?'ไม่พบบัญชีที่ตรงกับการค้นหา':'เริ่มต้นสมุดบัญชีของคุณ'}</h2><p>${state.accounts.length?'ลองเปลี่ยนคำค้นหาหรือตัวกรอง เพื่อดูบัญชีอื่น ๆ':'เพิ่มบัญชีแรกของคุณ เพื่อรวมรายละเอียดบัญชีไว้ในที่เดียวและคัดลอกได้ทันที'}</p><button id="emptyAction" class="primary">${state.accounts.length?'ล้างตัวกรอง':'เพิ่มบัญชีแรก'}</button></div>`;$('emptyAction')?.addEventListener('click',()=>{if(!state.accounts.length)openForm();else{$('search').value='';$('bankFilter').value='';$('categoryFilter').value='';$('statusFilter').value='all';renderCards();}});}
+$('cards').innerHTML=rows.length?pageRows.map(a=>{const b=bankOf(a);return `<article class="card" style="--bank:${b[4]}"><div class="card-top"><div class="bank-logo">${b[2]}</div><div class="bank-label"><strong>${esc(a.nickname)}</strong><small>ธนาคาร${esc(b[1])}</small></div><button class="star ${a.favorite?'selected':''}" data-action="favorite" data-id="${esc(a.id)}" aria-label="${a.favorite?'ยกเลิก':'เพิ่ม'}บัญชีโปรด ${esc(a.nickname)}" aria-pressed="${a.favorite}">${icon('star')}</button></div><div class="account-number">${esc(state.settings.mask?'••• ••• '+a.number.slice(-4):a.number)}</div><div class="owner">${esc(a.owner)}</div><div class="tags"><span class="tag">${esc(a.category)}</span><span class="tag">${esc(a.type)}</span>${a.status==='inactive'?'<span class="tag off">ปิดใช้งาน</span>':''}</div>${a.note?`<div class="note">${esc(a.note)}</div>`:''}<div class="actions"><button data-action="number" data-id="${esc(a.id)}">${icon('copy')}เลขบัญชี</button><button data-action="all" data-id="${esc(a.id)}">คัดลอกทั้งหมด</button><span class="copy-status" role="status"></span></div><div class="card-foot"><span class="muted" style="font-size:12px">${esc(a.branch||'ไม่ได้ระบุสาขา')}</span>${isAdminPage()?`<div class="record-actions"><button class="text-btn" data-action="edit" data-id="${esc(a.id)}">แก้ไข</button><button class="text-btn danger" data-action="delete" data-id="${esc(a.id)}" aria-label="ลบบัญชี ${esc(a.nickname)}">${icon('trash')}ลบ</button></div>`:''}</div></article>`;}).join(''):`<div class="empty"><div class="empty-icon">${icon(state.accounts.length?'search':'wallet')}</div><h2>${state.accounts.length?'ไม่พบบัญชีที่ตรงกับการค้นหา':'เริ่มต้นสมุดบัญชีของคุณ'}</h2><p>${state.accounts.length?'ลองเปลี่ยนคำค้นหาหรือตัวกรอง เพื่อดูบัญชีอื่น ๆ':'เพิ่มบัญชีแรกของคุณ เพื่อรวมรายละเอียดบัญชีไว้ในที่เดียวและคัดลอกได้ทันที'}</p><button id="emptyAction" class="primary">${state.accounts.length?'ล้างตัวกรอง':'เพิ่มบัญชีแรก'}</button></div>`;$('emptyAction')?.addEventListener('click',()=>{if(!state.accounts.length)openForm();else{$('search').value='';$('bankFilter').value='';$('categoryFilter').value='';$('statusFilter').value='all';renderCards();}});}
 function populateAccountForm(a){
   $('accountForm').reset();
   $('category').innerHTML=ACCOUNT_CATEGORIES.map(c=>'<option>'+esc(c)+'</option>').join('')+(a&&LEGACY_CATEGORIES.includes(a.category)?'<option value="'+esc(a.category)+'">หมวดหมู่เดิม: '+esc(a.category)+'</option>':'');
@@ -567,7 +638,7 @@ $('accountForm').addEventListener('submit',async e=>{
 $('cards').addEventListener('click',async e=>{
   const button=e.target.closest('button[data-action]');if(!button)return;const a=state.accounts.find(x=>x.id===button.dataset.id);if(!a)return;
   switch(button.dataset.action){
-    case 'number':copy(a.number);break;case 'all':copy(copyText(a));break;case 'edit':openForm(a);break;case 'delete':openDelete(a);break;
+    case 'number':await copy(a.number,button);break;case 'all':await copy(copyText(a),button);break;case 'edit':openForm(a);break;case 'delete':openDelete(a);break;
     case 'favorite':if(!canMutate())return;try{if(cloudMode){const result=await cloudWrite('setFavorite',{id:a.id,favorite:!a.favorite,expectedUpdatedAt:a.updatedAt});if(result)applySavedAccount(result,a.id);}else if(commit({...state,accounts:state.accounts.map(x=>x.id===a.id?{...x,favorite:!x.favorite}:x)}))render();}catch(error){toast(error.message);}break;
   }
 });
