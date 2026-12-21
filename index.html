@@ -19,7 +19,7 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 
   <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=20261221-motion-dashboard">
+  <link rel="stylesheet" href="style.css?v=20261221-home-cleanup">
 </head>
 <body class="holiday-theme motion-dashboard">
   <a class="dashboard-skip" href="#main-content">ข้ามไปยังเนื้อหา</a>
@@ -73,7 +73,6 @@
       
       <!-- Home Portal -->
       <section id="home" class="page-section active fade-in">
-        <div class="dashboard-top">
         <header class="section-header holiday-hero">
           <div class="holiday-copy">
             <p class="holiday-brand">Beloved Family</p>
@@ -103,46 +102,15 @@
             <span class="holiday-firework holiday-firework-small"></span>
           </div>
         </header>
-        <aside class="dashboard-shortcuts" aria-labelledby="dashboard-shortcuts-title">
-          <div class="dashboard-shortcuts-head">
-            <span class="dashboard-shortcuts-icon" aria-hidden="true"><i class="fa-solid fa-bolt"></i></span>
-            <h2 id="dashboard-shortcuts-title">ทางลัด</h2>
-          </div>
-          <button class="dashboard-shortcut" type="button" data-navigate="family-expenses" data-open-tab="fe-form">
-            <span class="shortcut-icon" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
-            <span><strong>บันทึกรายจ่าย</strong><small>เพิ่มค่าใช้จ่ายครอบครัว</small></span>
-            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-          </button>
-          <button class="dashboard-shortcut" type="button" data-navigate="family-expenses" data-open-tab="fe-dashboard">
-            <span class="shortcut-icon" aria-hidden="true"><i class="fa-solid fa-chart-column"></i></span>
-            <span><strong>ดูสรุปค่าใช้จ่าย</strong><small>ยอดรวม หมวดหมู่ และประวัติ</small></span>
-            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-          </button>
-          <button class="dashboard-shortcut" type="button" data-navigate="kids-savings">
-            <span class="shortcut-icon" aria-hidden="true"><i class="fa-solid fa-piggy-bank"></i></span>
-            <span><strong>เปิดเงินออมลูก</strong><small>บัญชีของนโมและโมนา</small></span>
-            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-          </button>
-        </aside>
-        </div>
-
-        <div class="dashboard-tools">
-          <h2 id="dashboard-tools-title">เครื่องมือครอบครัว</h2>
-          <div class="dashboard-filters" role="group" aria-label="กรองเครื่องมือ" hidden>
-            <button type="button" data-tool-filter="all" aria-pressed="true" aria-controls="dashboard-tool-grid">ทั้งหมด</button>
-            <button type="button" data-tool-filter="finance" aria-pressed="false" aria-controls="dashboard-tool-grid">การเงิน</button>
-            <button type="button" data-tool-filter="home" aria-pressed="false" aria-controls="dashboard-tool-grid">ชีวิตประจำวัน</button>
-          </div>
-        </div>
-        <p class="dashboard-sr-only" role="status" id="dashboard-filter-status"></p>
+        <h2 id="dashboard-tools-title">เครื่องมือครอบครัว</h2>
         <div class="portal-grid" id="dashboard-tool-grid" aria-labelledby="dashboard-tools-title">
-          <div class="portal-card" role="button" tabindex="0" data-navigate="family-expenses" data-tool-group="finance" aria-label="เปิด Family Expenses">
+          <div class="portal-card" role="button" tabindex="0" data-navigate="family-expenses" aria-label="เปิด Family Expenses">
             <img class="portal-icon" src="family_expenses_icon.png" alt="Family Expenses" style="object-fit: cover;">
             <h3>Family Expenses</h3>
             <p>บันทึกและสรุปค่าใช้จ่ายส่วนกลางของครอบครัว</p>
           </div>
           
-          <div class="portal-card" role="button" tabindex="0" data-navigate="kids-savings" data-tool-group="finance" aria-label="เปิด Kids Savings">
+          <div class="portal-card" role="button" tabindex="0" data-navigate="kids-savings" aria-label="เปิด Kids Savings">
             <img class="portal-icon" src="kids_savings_icon.png" alt="Kids Savings" style="object-fit: cover;">
             <h3>Kids Savings</h3>
             <p>บันทึกและติดตามเงินออมของนโมและโมนา</p>
@@ -152,26 +120,26 @@
             </div>
           </div>
 
-          <div class="portal-card" role="button" tabindex="0" data-navigate="mona-expenses" data-tool-group="finance" aria-label="เปิด Mona Gym Expenses">
+          <div class="portal-card" role="button" tabindex="0" data-navigate="mona-expenses" aria-label="เปิด Mona Gym Expenses">
             <img class="portal-icon" src="mona_gym_icon.png" alt="Mona Gym" style="object-fit: cover;">
             <h3>Mona Gym Expenses</h3>
             <p>บันทึกค่าใช้จ่ายเกี่ยวกับการเรียนยิมนาสติกของโมนา</p>
             <img src="Mona.png" alt="Mona" class="avatar-sm mt-2">
           </div>
           
-          <div class="portal-card" role="button" tabindex="0" data-navigate="family-menu" data-tool-group="home" aria-label="เปิด Family Menu">
+          <div class="portal-card" role="button" tabindex="0" data-navigate="family-menu" aria-label="เปิด Family Menu">
             <img class="portal-icon" src="family_menu_icon.png" alt="Family Menu" style="object-fit: cover;">
             <h3>Family Menu</h3>
             <p>คลังสูตรอาหารประจำบ้านและเครื่องมือคำนวณวัตถุดิบ</p>
           </div>
 
-          <div class="portal-card" role="button" tabindex="0" data-navigate="family-bank" data-tool-group="finance" aria-label="เปิด Family Bank Manager">
+          <div class="portal-card" role="button" tabindex="0" data-navigate="family-bank" aria-label="เปิด Family Bank Manager">
             <span class="portal-icon bg-gradient-green" aria-hidden="true"><i class="fa-solid fa-building-columns"></i></span>
             <h3>Family Bank Manager</h3>
             <p>จัดการบัญชีธนาคารของครอบครัว ค้นหาและคัดลอกเลขบัญชี</p>
           </div>
 
-          <div class="portal-card" role="button" tabindex="0" data-navigate="letter" data-tool-group="home" aria-label="เปิด Letter">
+          <div class="portal-card" role="button" tabindex="0" data-navigate="letter" aria-label="เปิด Letter">
             <span class="portal-icon bg-gradient-blue" aria-hidden="true"><i class="fa-solid fa-envelope"></i></span>
             <h3>Letter</h3>
             <p>จัดการที่อยู่ผู้รับและสร้างภาพจ่าหน้าซองจดหมาย</p>
@@ -577,11 +545,10 @@
   </div>
 
   <script src="core-utils.js?v=20260802-hardening-v1"></script>
-  <script src="app.js?v=20261221-motion-dashboard"></script>
+  <script src="app.js?v=20261221-home-cleanup"></script>
   <script src="family-expenses.js?v=20261221-motion-dashboard"></script>
   <script src="kids-savings.js?v=20260802-hardening-v1"></script>
   <script src="mona-expenses.js?v=20260802-hardening-v1"></script>
   <script src="holiday.js?v=20261221-luxury-2027"></script>
-  <script src="dashboard.js?v=20261221-motion-dashboard"></script>
 </body>
 </html>

@@ -113,14 +113,8 @@ document.querySelectorAll('.nav-item').forEach(item => {
 });
 
 document.querySelectorAll('[data-navigate]').forEach(card => {
-  const openTarget = async () => {
-    if (!(await activatePage(card.dataset.navigate)) || !card.dataset.openTab) return;
-    const page = document.getElementById(card.dataset.navigate);
-    const tab = page.querySelector(`[data-tab="${card.dataset.openTab}"]`);
-    tab?.click();
-  };
+  const openTarget = () => activatePage(card.dataset.navigate);
   card.addEventListener('click', openTarget);
-  if (card.matches('button, a[href]')) return;
   card.addEventListener('keydown', event => {
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
